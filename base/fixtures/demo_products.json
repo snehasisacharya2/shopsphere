@@ -1,0 +1,41 @@
+[
+  {
+    "model": "base.product",
+    "pk": 1,
+    "fields": {
+      "pname": "Wireless Headphones",
+      "pdesc": "Over-ear headphones for everyday listening.",
+      "price": 2499,
+      "pcategory": "Electronics",
+      "pimage": "uploads/Headphone.png",
+      "trending": true,
+      "offer": false
+    }
+  },
+  {
+    "model": "base.product",
+    "pk": 2,
+    "fields": {
+      "pname": "Python Starter Book",
+      "pdesc": "An introduction to writing Python programs.",
+      "price": 599,
+      "pcategory": "Books",
+      "pimage": "uploads/python_book.png",
+      "trending": false,
+      "offer": true
+    }
+  },
+  {
+    "model": "base.product",
+    "pk": 3,
+    "fields": {
+      "pname": "Resistance Bands",
+      "pdesc": "A set of bands for home workouts.",
+      "price": 499,
+      "pcategory": "Fitness",
+      "pimage": "uploads/Bands.png",
+      "trending": true,
+      "offer": true
+    }
+  }
+]

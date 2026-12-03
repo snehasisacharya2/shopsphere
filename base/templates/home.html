@@ -1,0 +1,54 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<h1 style="text-align: center; margin-top: 20px;">HOME PAGE</h1>
+
+<center>
+    <!-- 🛠️ ADDED THE MISSING CONTAINER CLASS HERE TO MAKE BADGES HORIZONTAL -->
+    <div class="category-container">
+        {% for i in category %}
+            <form action="" method="GET">
+                <input type="submit" value="{{ i }}" name="category" class="category-badge">
+            </form>
+        {% endfor %}
+    </div>
+    <br>
+    <a href="{% url 'home' %}" class="all-products-link">ALL PRODUCTS</a>
+</center>
+
+<hr>
+
+{% if no_match %}
+    <h1 style="text-align: center; color: #e74c3c; margin: 40px 0;">NO PRODUCT FOUND..!</h1>
+{% endif %}
+
+<div class="product-grid">
+    {% for i in data %}
+        <div class="product-card">
+            
+            {% if trend %}
+                <h1 style="color: #e67e22; font-size: 18px; text-align: center; margin-bottom: 5px;">Trending!!!</h1>
+            {% endif %}
+
+            {% if offer %}
+                <h1 style="color: #e74c3c; font-size: 18px; text-align: center; margin-bottom: 5px;">50% Offer</h1>
+            {% endif %}
+
+            <img src="{{ i.pimage.url }}" alt="{{ i.pname }}"> 
+            
+            <div class="product-info">
+                <h3>{{ i.pname }}</h3>
+                <p>{{ i.pdesc }}</p>
+                <div class="price">₹{{ i.price }}</div>
+                <form method="post" action="{% url 'addtocart' i.id %}" style="display: inline;">{% csrf_token %}<button type="submit" class="add-to-cart-btn" style="text-align: center; text-decoration: none; display: block;">ADD TO CART</button></form>
+            </div>
+        </div>
+    {% empty %}
+        {% if not no_match %}
+            <p style="text-align: center; grid-column: 1/-1; color: #7f8c8d;">No products available at the moment.</p>
+        {% endif %}
+    {% endfor %}
+</div>
+
+{% endblock %}

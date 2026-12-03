@@ -1,0 +1,38 @@
+<nav>
+    <div class="logo">
+        <h1>ShopSphere</h1>
+    </div>
+    
+    <div class="links">
+        {% if search_bar %}
+            <div class="nav-search-container">
+                <form action="" method="GET" class="search-input-form">
+                    <input type="text" name="search" placeholder="Search..." class="search-text-input">
+                    <button type="submit" class="search-submit-btn">SEARCH</button>
+                </form>
+
+                <form action="" method="GET" class="nav-filter-form">
+                    <input type="submit" value="Trending" name="trending" class="filter-submit-badge">
+                </form>
+
+                <form action="" method="GET" class="nav-filter-form">
+                    <input type="submit" value="Offer" name="offer" class="filter-submit-badge">
+                </form>
+            </div>
+        {% endif %}
+
+        <!-- Navigation Links follow below -->
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'home' %}">HOME</a>
+            <a href="{% url 'cart' %}">CART {% if cart_count > 0 %}({{ cart_count }}){% endif %}</a>
+            <a href="{% url 'profile' %}">PROFILE</a>
+            <a href="{% url 'logout' %}">LOGOUT</a>
+            <a href="">SUPPORT</a>
+            <a href="">KNOWUS</a>
+        {% else %}
+            <a href="{% url 'home' %}">HOME</a>
+            <a href="{% url 'login' %}">LOGIN</a>
+            <a href="">SUPPORT</a>
+        {% endif %}
+    </div>
+</nav>

@@ -1,0 +1,155 @@
+/* ==========================================================================
+   SHOPSPHERE CUSTOM NAVIGATION BAR STYLES
+   ========================================================================== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a252f; /* Deep, elegant professional slate blue */
+    padding: 15px 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo Text styling */
+nav .logo h1 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #3498db; /* ShopSphere Light Blue identity color */
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Links alignment track */
+nav .links {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Spaces links out horizontally */
+}
+
+/* Navbar interactive link layout definitions */
+nav .links a {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e0e6ed; /* Crisp readable light gray text */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect on links */
+nav .links a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Special Highlighting button for Logout action */
+nav .links a[href*="logout"] {
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+nav .links a[href*="logout"]:hover {
+    color: #ffffff;
+    background-color: #e74c3c;
+    border-color: #e74c3c;
+}
+
+/* ==========================================================================
+   SEARCH BAR & MULTI-FILTER FORM LAYOUT ALIGNMENTS
+   ========================================================================== */
+
+/* Base container isolating the search section components inside navbar */
+/* Container holding all search filter groups side-by-side */
+.nav-search-container {
+    display: flex !important;
+    align-items: center !important; /* 🌟 Vertically aligns everything straight through the middle */
+    gap: 10px !important;
+    background: transparent !important; /* Removes massive white backgrounds */
+    padding: 0 !important;
+    margin: 0 15px !important;
+    box-shadow: none !important;
+    height: 40px !important; /* Locks overall boundary height */
+}
+
+/* Ensure individual form containers drop default block line breaks */
+.search-input-form, 
+.nav-filter-form {
+    display: flex !important;
+    align-items: center !important; /* Keeps internal buttons and inputs perfectly centered */
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    box-shadow: none !important;
+}
+
+/* The text input block box */
+.search-text-input {
+    padding: 0 12px !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px 0 0 4px !important;
+    outline: none !important;
+    font-size: 14px !important;
+    background-color: #fff !important;
+    color: #333 !important;
+    height: 36px !important; /* 🌟 Strict height constraint */
+    box-sizing: border-box !important; /* Prevents text padding from expanding the field */
+}
+
+/* The blue SEARCH button right next to the text field */
+.search-submit-btn {
+    background-color: #0084ff !important;
+    color: white !important;
+    border: none !important;
+    padding: 0 16px !important;
+    font-size: 13px !important;
+    font-weight: bold !important;
+    letter-spacing: 0.5px !important;
+    border-radius: 0 4px 4px 0 !important;
+    cursor: pointer !important;
+    height: 36px !important; /* 🌟 Perfectly matches input height to avoid up/down shifts */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    transition: background-color 0.2s;
+}
+
+.search-submit-btn:hover {
+    background-color: #0066cc !important;
+}
+
+/* Translucent Filter badges (Trending/Offer) */
+.filter-submit-badge {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    padding: 0 16px !important;
+    font-size: 14px !important;
+    border-radius: 20px !important;
+    cursor: pointer !important;
+    height: 36px !important; /* 🌟 Synchronized with search input and button down to the pixel */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    transition: all 0.2s ease;
+}
+
+.filter-submit-badge:hover {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border-color: #ffffff !important;
+}

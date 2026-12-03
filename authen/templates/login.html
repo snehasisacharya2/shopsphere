@@ -1,0 +1,26 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<center>
+    <h1>LOGIN PAGE</h1>
+    
+    {% if error %}
+        <p><strong>{{ error }}</strong></p>
+    {% endif %}
+
+    <form action="" method="POST" autocomplete="off">
+        {% csrf_token %}
+
+        <label for="username">Username:</label>
+        <input type="text" name="username" id="username" required> <br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" required> <br><br>
+
+        <button type="submit">SUBMIT</button>
+
+        <br><br>
+        <a href="{% url 'register' %}">SIGN UP</a>
+    </form>
+</center>
+{% endblock %}

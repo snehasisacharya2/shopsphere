@@ -1,0 +1,411 @@
+/* ==========================================================================
+   1. GLOBAL STYLES & RESET
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 15px 0;
+}
+
+/* --- Main Content Layout --- */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+center {
+    display: block;
+    margin-top: 20px;
+}
+
+h1, h2 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* --- Main Content Layout --- */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+center {
+    display: block;
+    margin-top: 20px;
+}
+
+
+/* ==========================================================================
+   2. UNIVERSAL FORM & CARD STRUCTURE
+   ========================================================================== */
+form, .profile-card {
+    background: #ffffff;
+    padding: 35px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    max-width: 450px;
+    text-align: left; /* Keeps fields looking organized and structured */
+    display: inline-block; /* Essential to keep them centered via <center> */
+    vertical-align: top;
+}
+
+
+/* ==========================================================================
+   3. FORM FIELD STYLES (INPUTS & LABELS)
+   ========================================================================== */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 15px;
+    background-color: #ffffff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px !important; /* Force clean row gaps without old <br> items */
+}
+
+/* Focus highlight color scheme */
+input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/* --- Disabled Fields (Specifically for Username in update.html) --- */
+input:disabled {
+    background-color: #e9ecef;
+    color: #6c757d;
+    border-color: #ced4da;
+    cursor: not-allowed;
+}
+
+/* Hides outdated HTML row tags gracefully */
+form br {
+    display: none;
+}
+
+
+/* ==========================================================================
+   4. INTERACTIVE BUTTONS
+   ========================================================================== */
+button[type="submit"] {
+    width: 100%;
+    background-color: #3498db;
+    color: #ffffff;
+    border: none;
+    padding: 13px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+
+/* ==========================================================================
+   5. ERROR & ALERT SYSTEM
+   ========================================================================== */
+p[style*="color: red;"], .error-text {
+    background-color: #fde8e8;
+    color: #e74c3c !important;
+    padding: 12px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    border-left: 4px solid #e74c3c;
+    text-align: left;
+    width: 100%;
+    max-width: 450px;
+    display: inline-block;
+    font-weight: 500;
+}
+
+
+/* ==========================================================================
+   6. HYPERLINKS & COMPLEMENTARY LINKS
+   ========================================================================== */
+a {
+    color: #3498db;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* Spacing links neatly beneath forms */
+form a, .profile-card a {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* Specific styling spacing for profile page layout items */
+.profile-card p {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #4a5568;
+}
+
+/* ==========================================================================
+   7. PRODUCT GRID & CARDS LAYOUT
+   ========================================================================== */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+    padding-bottom: 50px;
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Ensures images scale perfectly without distortion */
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.category-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #3498db;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.product-info p {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.product-info .price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-bottom: 15px;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #3498db;
+}
+
+/* ==========================================================================
+   8. CATEGORY FILTER BADGE BUTTONS
+   ========================================================================== */
+.category-btn {
+    background-color: #34495e !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    border-radius: 20px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    margin-bottom: 0 !important;
+    width: auto !important;
+    text-transform: capitalize !important;
+}
+
+.category-btn:hover {
+    background-color: #3498db !important;
+    transform: scale(1.05);
+}
+
+.all-products-link {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: underline;
+    color: #7f8c8d;
+}
+
+.all-products-link:hover {
+    color: #2c3e50;
+}
+
+/* ==========================================================================
+   9. CATEGORY BADGES SIZE CORRECTION
+   ========================================================================== */
+/* Disables the giant card block formatting on category-specific forms */
+.category-container form {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 6px !important;
+    box-shadow: none !important;
+    width: auto !important;
+    display: inline-block !important;
+}
+
+/* Aligns all category badges flat in a clean horizontal flex line */
+.category-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Custom styling for the actual capsule badge inputs */
+.category-badge {
+    background-color: #2c3e50;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: capitalize;
+}
+
+.category-badge:hover {
+    background-color: #3498db;
+    transform: translateY(-2px);
+}
+
+.all-products-link {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.all-products-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   10. SHOPPING CART PAGE STYLES
+   ========================================================================== */
+.cart-container-box {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cart-status-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    margin-top: 30px;
+}
+
+.continue-shopping-btn {
+    display: inline-block;
+    background-color: #3498db;
+    color: #ffffff !important;
+    padding: 10px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.continue-shopping-btn:hover {
+    background-color: #2980b9;
+    text-decoration: none;
+}
+
+.remove-btn {
+    border: 1px solid #e74c3c;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.remove-btn:hover {
+    background-color: #e74c3c;
+    color: #ffffff !important;
+}

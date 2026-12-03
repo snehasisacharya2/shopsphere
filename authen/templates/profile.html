@@ -1,0 +1,18 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<center>
+    <div class="profile-card">
+        <h2>USER PROFILE</h2>
+        <hr><br>
+        <p><strong>First Name:</strong> {{ request.user.first_name }}</p><br>
+        <p><strong>Last Name:</strong> {{ request.user.last_name }}</p><br>
+        <p><strong>Username:</strong> {{ request.user.username }}</p><br>
+        <p><strong>Email:</strong> {{ request.user.email }}</p><br>
+        <br>
+        
+        <a href="{% url 'update_profile' %}">UPDATE PROFILE</a>
+        <a href="{% url 'logout' %}">LOGOUT</a>
+    </div>
+</center>
+{% endblock %}
