@@ -4,6 +4,10 @@ ShopSphere is a Django storefront demo. Browse and search the catalog, filter pr
 
 Built with Python, Django, SQLite, Pillow, Django templates, and CSS.
 
+## Storefront preview
+
+![ShopSphere storefront showing a grid of product cards with images, descriptions, and prices](docs/storefront.png)
+
 ## Run locally
 
 With Python 3.14 installed, open PowerShell in the repository directory and run:
