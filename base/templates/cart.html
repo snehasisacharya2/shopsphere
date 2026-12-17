@@ -1,53 +1,57 @@
 {% extends 'main.html' %}
 
 {% block content %}
-<center style="margin-top: 30px;">
-    <h1>CART PAGE</h1>
-    <br>
+<section class="cart-page" aria-labelledby="cart-title">
+    <header class="cart-heading">
+        <h1 id="cart-title">Shopping cart</h1>
+        <a href="{% url 'home' %}">Continue shopping</a>
+    </header>
     {% if cartproducts %}
-        <table border="1" cellpadding="10" cellspacing="0" style="width: 80%; text-align: center; border-collapse: collapse;">
-            <tr style="background-color: #f2f2f2;">
-                <th>Sl.No</th>
-                <th>Product Name</th>
-                <th>Category</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Total Price</th>
-                <th>Remove</th>
-            </tr>
-            
-            {% for i in cartproducts %}
-            <tr>
-                <td>{{ forloop.counter }}</td>
-                <td>{{ i.pname }}</td>
-                <td>{{ i.pcategory }}</td>
-                <td>₹{{ i.price }}</td>
-                
-                <!-- ➕ Added an increment link button next to the quantity counter -->
-                <td>
-                    {{ i.quantity }} 
-                    <form method="post" action="{% url 'increment' i.id %}" style="display: inline;">{% csrf_token %}<button type="submit" style="text-decoration: none; margin-left: 8px; font-weight: bold; color: #2ecc71;">[+]</button></form>
-                </td>
-                
-                <td>₹{{ i.totalprice }}</td>
-                <td>
-                    <!-- 🗑️ Updated to use Ma'am's renamed 'remove' route path -->
-                    <form method="post" action="{% url 'remove' i.id %}" style="display: inline;">{% csrf_token %}<button type="submit" style="color: #e74c3c; font-weight: bold; text-decoration: none;">Remove</button></form>
-                </td>
-            </tr>
-            {% endfor %}
-            
-            <tr style="background-color: #e6f7ff; font-weight: bold;">
-                <td colspan="5" style="text-align: right; padding-right: 20px;">Grand Total Amount:</td>
-                <td colspan="2" style="color: #27ae60; text-align: left; padding-left: 20px;">₹{{ grand_total }}</td>
-            </tr>
+        <table class="cart-table" aria-labelledby="cart-title" role="table">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th scope="col" role="columnheader">Product</th>
+                    <th scope="col" role="columnheader">Price</th>
+                    <th scope="col" role="columnheader">Quantity</th>
+                    <th scope="col" role="columnheader">Subtotal</th>
+                    <th scope="col" role="columnheader">Action</th>
+                </tr>
+            </thead>
+            <tbody role="rowgroup">
+                {% for item in cartproducts %}
+                <tr role="row">
+                    <td class="cart-product" role="cell">
+                        <strong>{{ item.pname }}</strong>
+                        <small>{{ item.pcategory }}</small>
+                    </td>
+                    <td role="cell"><span class="cart-mobile-label" aria-hidden="true">Unit price</span><span>₹{{ item.price }}</span></td>
+                    <td role="cell">
+                        <span class="cart-mobile-label" aria-hidden="true">Quantity</span>
+                        <div class="cart-quantity">
+                            <span>{{ item.quantity }}</span>
+                            <form class="cart-action" method="post" action="{% url 'increment' item.id %}">
+                                {% csrf_token %}
+                                <button class="cart-button cart-increment" type="submit" aria-label="Increase quantity for {{ item.pname }}">+</button>
+                            </form>
+                        </div>
+                    </td>
+                    <td role="cell"><span class="cart-mobile-label" aria-hidden="true">Subtotal</span><span>₹{{ item.totalprice }}</span></td>
+                    <td class="cart-remove-cell" role="cell">
+                        <form class="cart-action" method="post" action="{% url 'remove' item.id %}">
+                            {% csrf_token %}
+                            <button class="cart-button cart-remove" type="submit" aria-label="Remove {{ item.pname }}">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
         </table>
-    {% else %}
-        <div style="margin-top: 40px;">
-            <h3 style="color: #7f8c8d;">Your Cart is Empty</h3>
-            <br>
-            <a href="{% url 'home' %}" style="background-color: #3498db; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px;">Continue Shopping</a>
+        <div class="cart-summary">
+            <span>Grand total</span>
+            <strong>₹{{ grand_total }}</strong>
         </div>
+    {% else %}
+        <p class="cart-empty">Your cart is empty.</p>
     {% endif %}
-</center>
+</section>
 {% endblock %}
